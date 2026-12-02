@@ -1,14 +1,14 @@
 
-import {createAsyncThunk, createSlice} from '@reduxjs/toolkit'
+import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
 
 
 
 export const fetchData = createAsyncThunk('products/fetch', async function fetchData() {
-        const apiURL = `https://api.escuelajs.co/api/v1/products`
-        const response = await fetch(apiURL)
-        const data = await response.json()
-        return data;
-    })
+    const apiURL = `https://api.escuelajs.co/api/v1/products`
+    const response = await fetch(apiURL)
+    const data = await response.json()
+    return data;
+})
 
 const productSlice = createSlice({
     name: 'productSlice',
@@ -17,8 +17,8 @@ const productSlice = createSlice({
         status: 'idle',
         error: null
     },
-            extraReducers: (builder) => {
-            builder
+    extraReducers: (builder) => {
+        builder
             .addCase(fetchData.pending, (state, action) => {
                 state.status = 'Loading'
             })
@@ -30,9 +30,9 @@ const productSlice = createSlice({
                 state.status = 'Failed'
                 state.error = action.error.message;
             })
-        }
+    }
 })
 
 export default productSlice.reducer;
 
-export const {loadProducts} = productSlice.actions;
+export const { loadProducts } = productSlice.actions;
