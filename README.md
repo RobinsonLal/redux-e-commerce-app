@@ -1,70 +1,75 @@
-# Getting Started with Create React App
+# 🛒 Redux E-Commerce Application
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A responsive, single-page e-commerce storefront built with **React** and **Redux Toolkit**[cite: 1, 2]. This project demonstrates scalable client-side state management, asynchronous API integration, modular component architecture, and real-time shopping cart synchronization[cite: 1, 2].
 
-## Available Scripts
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Redux Toolkit](https://img.shields.io/badge/Redux_Toolkit-593D88?style=for-the-badge&logo=redux&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript_ES6+-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
 
-In the project directory, you can run:
+---
 
-### `npm start`
+## ✨ Key Features
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- **Centralized State Management:** Architected with Redux Toolkit (`configureStore` and `createSlice`) to cleanly separate product catalog state from shopping cart state[cite: 1].
+- **Dynamic Product Catalog:** Fetches and renders product listings asynchronously with built-in loading and graceful error fallback states[cite: 1, 2].
+- **Real-Time Cart Synchronization:** Instantaneously updates the navigation bar cart badge count and cart state across components as items are added or modified[cite: 1, 2].
+- **Modular UI Architecture:** Cleanly decoupled, reusable components (`NavBar`, `ProductList`, `SingleProduct`) inspired by modern e-commerce interfaces[cite: 1, 2].
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+---
 
-### `npm test`
+## 🛠️ Tech Stack & Architecture
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- **Frontend Library:** React (Functional Components & Hooks)[cite: 1]
+- **State Management:** Redux Toolkit (`@reduxjs/toolkit`, `react-redux`)[cite: 1]
+- **Styling:** Custom CSS3 (`App.css`, `index.css`, and component-scoped stylesheets)[cite: 1]
+- **Build Tool:** Create React App (`react-scripts`)[cite: 1]
 
-### `npm run build`
+### State Design (`/src/redux`)
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- **`store.js`**: Configures the centralized Redux store and combines feature reducers[cite: 1].
+- **`productSlice.js`**: Manages product fetching lifecycle (`idle`, `loading`, `succeeded`, `failed`) and stores catalog data[cite: 1].
+- **`cartSlice.js`**: Handles cart actions, item quantities, and live badge count selectors[cite: 1].
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+---
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## 📂 Project Structure
 
-### `npm run eject`
+````text
+redux-e-commerce-app/
+├── public/                 # Static assets and HTML template
+├── src/
+│   ├── components/
+│   │   ├── NavBar/         # Top navigation bar with live cart counter
+│   │   ├── ProductList/    # Grid layout displaying fetched products
+│   │   └── SingleProduct/  # Individual product card and action triggers
+│   ├── redux/
+│   │   ├── cartSlice.js    # Cart state, reducers, and actions
+│   │   ├── productSlice.js # Async product fetching and catalog state
+│   │   └── store.js        # Redux store configuration
+│   ├── App.css             # Application-level styles
+│   ├── App.js              # Root component and layout structure
+│   ├── index.css           # Global styles and resets
+│   └── index.js            # React DOM entry point & Redux Provider
+├── .gitignore
+├── package.json
+└── README.md
+```[cite: 1]
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+---
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## 🚀 Getting Started
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Follow these steps to run the project locally:
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### Prerequisites
+- **Node.js** (v16 or higher recommended)
+- **npm** (v8 or higher)
 
-## Learn More
+### Installation
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+1. **Clone the repository**
+   ```bash
+   git clone [https://github.com/](https://github.com/)<your-username>/redux-e-commerce-app.git
+   cd redux-e-commerce-app
+````
